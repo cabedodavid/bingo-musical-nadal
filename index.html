@@ -40,7 +40,7 @@ main{max-width:1180px;margin:0 auto;padding:24px 20px 48px}.top-line{display:fle
     <div class="player-actions"><button class="secondary" id="playInline" disabled>▶ Reprodueix</button><button class="secondary" id="pauseInline" disabled>Ⅱ Pausa</button><button class="secondary" id="replayInline" disabled>↻ Repeteix</button></div>
     <label class="auto-pause"><input type="checkbox" id="autoPause" checked> Pausa automàtica del fragment</label>
   </div>
-  <div class="timer"><div><div class="timebox" id="timerText">00:20</div><p class="timer-help" id="timerHelp">El temps compta mentre sona el vídeo integrat. Per a les apps externes, usa el cronòmetre manual.</p></div><div class="timer-controls"><label for="duration" class="muted">Duració del fragment</label><select id="duration"><option value="15">15 segons</option><option value="20" selected>20 segons</option><option value="30">30 segons</option><option value="45">45 segons</option></select><button class="secondary" id="timer">Cronòmetre manual</button></div></div>
+  <div class="timer"><div><div class="timebox" id="timerText">00:20</div><p class="timer-help" id="timerHelp">El temps compta mentre sona el vídeo integrat. Per a les apps externes, usa el cronòmetre manual.</p></div><div class="timer-controls"><label for="duration" class="muted">Duració de la música</label><select id="duration"><option value="15">15 segons</option><option value="20" selected>20 segons</option><option value="30">30 segons</option><option value="45">45 segons</option><option value="full">Cançó completa</option></select><button class="secondary" id="timer">Cronòmetre manual</button></div></div>
   <div class="open-links" aria-label="Altres opcions musicals"><a class="button youtube" id="youtube" target="_blank" rel="noopener noreferrer">YouTube</a><a class="button secondary" id="ytMusic" target="_blank" rel="noopener noreferrer">YouTube Music</a><a class="button spotify" id="spotify" target="_blank" rel="noopener noreferrer">Spotify</a></div>
   <div id="fallbackWrap" hidden><a class="small-link" id="fallback" target="_blank" rel="noopener noreferrer">Busca una altra versió a YouTube</a></div>
   <button class="primary confirm-full" id="confirm" style="margin-top:12px">✓ Confirma escoltada</button>
@@ -105,7 +105,7 @@ function refresh(){
   $('playedCount').textContent=n;$('remainingCount').textContent=36-n;
   $('progress').setAttribute('aria-valuenow',String(n));$('progressFill').style.width=(n/36*100)+'%';
   $('draw').hidden=has;$('draw').disabled=!state.deck.length||has;$('pendingActions').hidden=!has;$('fallbackWrap').hidden=!has;
-  $('timer').disabled=!has;$('undo').disabled=!n||has;
+  updateDurationUI();$('undo').disabled=!n||has;
   if(has){let s=SONG(state.pending);$('category').textContent=s.category;$('songTitle').textContent=s.title;$('artist').textContent=s.artist;$('youtube').href=s.url;$('fallback').href=s.search;const query=encodeURIComponent(s.title+' '+s.artist);$('ytMusic').href='https://music.youtube.com/search?q='+query;$('spotify').href='https://open.spotify.com/search/'+query;syncPlayer(s)}
   else if(!state.deck.length){$('category').textContent='Partida completada';$('songTitle').textContent='36 de 36!';$('artist').textContent='Ja heu escoltat totes les cançons.';$('draw').textContent='Partida completada'}
   else{$('category').textContent='En espera';$('songTitle').textContent=n?'Tot a punt!':'Preparats per jugar?';$('artist').textContent=n?'Sorteja una altra cançó.':'Sorteja la primera cançó.';$('draw').textContent=n?'♫ Sorteja la següent cançó':'♫ Sorteja una cançó'}
@@ -117,9 +117,11 @@ function refresh(){
 }
 // The official, visible YouTube player is the only embedded source of playback.
 let player=null,playerReady=false,loadedId=null,playerGeneration=0,ytAPIPromise=null,embeddedTick=null,lastVideoTime=null,elapsed=0,clipStart=null,finished=false;
-const clipDuration=()=>Number($('duration').value)||20;
+const fullSong=()=>$('duration').value==='full';
+const clipDuration=()=>fullSong()?Infinity:(Number($('duration').value)||20);
 const timeLabel=n=>'00:'+String(Math.max(0,Math.ceil(n))).padStart(2,'0');
-function timerView(){ $('timerText').textContent=timeLabel(clipDuration()-elapsed); }
+function timerView(){ $('timerText').textContent=fullSong()?'Completa':timeLabel(clipDuration()-elapsed); }
+function updateDurationUI(){const full=fullSong();$('timer').disabled=state.pending===null||full;$('autoPause').disabled=full;$('timerHelp').textContent=full?'Reprodueix la cançó fins al final. No s’aplicarà cap pausa automàtica.':'El temps compta mentre sona el vídeo integrat. Per a les apps externes, usa el cronòmetre manual.';timerView();}
 function resetTimer(){if(timerInterval)clearInterval(timerInterval);timerInterval=null;deadline=null;lastVideoTime=null;elapsed=0;clipStart=null;finished=false;timerView();$('timer').textContent='Cronòmetre manual';}
 function statusPlayer(msg){$('playerMessage').textContent=msg;}
 function buttonsReady(ready){['playInline','pauseInline','replayInline'].forEach(id=>$(id).disabled=!ready);}
@@ -161,15 +163,15 @@ function syncPlayer(song){
  loadYTAPI().then(()=>{
   if(gen!==playerGeneration||!$('embeddedYT'))return;
   player=new window.YT.Player('embeddedYT',{events:{
-   onReady:e=>{if(gen!==playerGeneration)return;playerReady=true;buttonsReady(true);statusPlayer('Prem ▶ per escoltar el fragment. La pausa automàtica s’activa en començar la música.');embeddedTick=setInterval(monitorPlayer,200);},
-   onStateChange:e=>{if(gen!==playerGeneration)return;if(e.data===1){if(deadline){clearInterval(timerInterval);timerInterval=null;deadline=null;$('timer').textContent='Cronòmetre manual';elapsed=0;}if(finished){elapsed=0;clipStart=null;finished=false;timerView();}lastVideoTime=null;statusPlayer('Reproduint el fragment…');}else{lastVideoTime=null;if(e.data===2&&!finished)statusPlayer('Vídeo en pausa.');}},
+   onReady:e=>{if(gen!==playerGeneration)return;playerReady=true;buttonsReady(true);statusPlayer(fullSong()?'Prem ▶ per escoltar la cançó completa.':'Prem ▶ per escoltar el fragment. La pausa automàtica s’activa en començar la música.');embeddedTick=setInterval(monitorPlayer,200);},
+   onStateChange:e=>{if(gen!==playerGeneration)return;if(e.data===1){if(deadline){clearInterval(timerInterval);timerInterval=null;deadline=null;$('timer').textContent='Cronòmetre manual';elapsed=0;}if(finished){elapsed=0;clipStart=null;finished=false;timerView();}lastVideoTime=null;statusPlayer(fullSong()?'Reproduint la cançó completa…':'Reproduint el fragment…');}else{lastVideoTime=null;if(e.data===0&&fullSong())statusPlayer('Cançó acabada. Confirma-la o repeteix-la.');else if(e.data===2&&!finished)statusPlayer('Vídeo en pausa.');}},
    onError:e=>{if(gen!==playerGeneration)return;buttonsReady(false);statusPlayer('Aquest vídeo no es pot reproduir ací. Prova YouTube, YouTube Music o Spotify.');},
    onAutoplayBlocked:()=>{if(gen!==playerGeneration)return;statusPlayer('El navegador necessita que toques el botó ▶ del vídeo.');}
   }});
  }).catch(()=>{if(gen===playerGeneration){statusPlayer('El vídeo pot funcionar, però no s’ha connectat el control automàtic. Usa els controls del vídeo o els enllaços externs.');}});
 }
 function monitorPlayer(){
- if(!playerReady||!player||deadline||!$('autoPause').checked||state.pending===null)return;
+ if(!playerReady||!player||deadline||fullSong()||!$('autoPause').checked||state.pending===null)return;
  let current;
  try{if(player.getPlayerState()!==1){lastVideoTime=null;return} current=player.getCurrentTime();if(!Number.isFinite(current))return}catch(e){return}
  if(clipStart===null)clipStart=current;
@@ -178,7 +180,7 @@ function monitorPlayer(){
  timerView();
  if(elapsed>=clipDuration()){finished=true;try{player.pauseVideo()}catch(e){}statusPlayer('Fragment acabat. Confirma la cançó o repeteix-la.');}
 }
-$('duration').addEventListener('change',()=>{resetTimer();if(playerReady&&player)try{player.pauseVideo()}catch(e){}});
+$('duration').addEventListener('change',()=>{resetTimer();updateDurationUI();if(fullSong()){statusPlayer('Cançó completa: continua fins al final o prem Repeteix per començar de nou.');}else{if(playerReady&&player)try{player.pauseVideo()}catch(e){}statusPlayer('Fragment de '+clipDuration()+' segons. Prem ▶ per reproduir.');}});
 $('autoPause').addEventListener('change',()=>{resetTimer();statusPlayer($('autoPause').checked?'Pausa automàtica activada.':'Pausa automàtica desactivada. Controla el vídeo manualment.');});
 $('playInline').addEventListener('click',()=>{if(playerReady)try{if(finished)resetTimer();player.playVideo()}catch(e){statusPlayer('Prem ▶ dins del vídeo.')}});
 $('pauseInline').addEventListener('click',()=>{if(playerReady)try{player.pauseVideo()}catch(e){}});
@@ -190,7 +192,7 @@ function undo(){if(state.pending!==null||!state.played.length)return;if(!window.
 $('draw').addEventListener('click',draw);$('confirm').addEventListener('click',confirmSong);$('undo').addEventListener('click',undo);
 $('reset').addEventListener('click',()=>{if(!window.confirm('Començar una partida nova? S’esborrarà l’historial i els premis.'))return;state=initial();resetTimer();setFeedback('Partida nova preparada.');$('challengeText').textContent='Qui s’atreveix amb un repte musical?';challengeIndex=-1;refresh()});
 $('timer').addEventListener('click',()=>{
- if(state.pending===null)return;
+ if(state.pending===null||fullSong())return;
  if(deadline){resetTimer();return}
  resetTimer();deadline=Date.now()+clipDuration()*1000;$('timer').textContent='Atura cronòmetre';
  const tick=()=>{let left=Math.max(0,Math.ceil((deadline-Date.now())/1000));$('timerText').textContent=timeLabel(left);if(!left){clearInterval(timerInterval);timerInterval=null;deadline=null;$('timer').textContent='Cronòmetre manual';if(playerReady&&player)try{player.pauseVideo()}catch(e){}setFeedback('Temps acabat. Si escoltes música en una app externa, pausa-la manualment.')}};
