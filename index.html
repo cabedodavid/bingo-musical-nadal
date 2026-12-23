@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo musical de Nadal · DJ 4 × 4</title>
+<meta name="theme-color" content="#123d34">
+<style>
+:root{color-scheme:light;--green:#123d34;--green2:#21584b;--red:#a42e40;--gold:#bf934f;--cream:#f7f5ef;--white:#fff;--ink:#172e28;--muted:#607169;--line:#dce4dc;--pale:#eaf3ec;--shadow:0 12px 30px #153d3410}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);font-size:15px;line-height:1.5}button,input,select{font:inherit}button,a,select{-webkit-tap-highlight-color:transparent}button,a.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:8px;cursor:pointer;border:1px solid transparent;border-radius:12px;padding:13px 17px;font-weight:700;min-height:48px;line-height:1.2;transition:background .15s,transform .15s}button:active,a.button:active{transform:translateY(1px)}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e5b24e;outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed;transform:none}.primary{background:var(--green);color:white}.primary:hover{background:#236252}.youtube{background:var(--red);color:white}.youtube:hover{background:#872336}.secondary{background:#fff;border-color:#cdd8cf;color:var(--green)}.secondary:hover{background:var(--pale)}.quiet{background:transparent;color:var(--red);border-color:#e5c4c8}.quiet:hover{background:#f9e9eb}
+header{background:var(--green);color:#fff;padding:28px 20px 34px;border-bottom:5px solid var(--gold)}.header-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{display:flex;align-items:center;gap:16px}.record{width:53px;height:53px;border-radius:50%;border:5px solid #f7f5ef;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 4px #47796a}.record:before{content:"";width:13px;height:13px;background:var(--gold);border-radius:50%}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4.2vw,45px);letter-spacing:-.8px;line-height:1.05;margin:0}header p{margin:6px 0 0;color:#d9e8dc}.header-reset{border:1px solid #a3bcab;background:transparent;color:white;white-space:nowrap;min-height:44px}.header-reset:hover{background:#ffffff15}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 48px}.top-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px}.statusblock{flex:1}.status-title{font-size:13px;font-weight:750;color:var(--muted);display:flex;justify-content:space-between;gap:12px}.progress{height:9px;overflow:hidden;border-radius:9px;background:#dbe4da;margin-top:8px}.progress>div{height:100%;width:0;background:var(--green2);border-radius:9px;transition:width .25s}.count{font-variant-numeric:tabular-nums}.layout{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);min-width:0}.panel h2{margin:0;font-size:21px;letter-spacing:-.25px}.panel .intro{color:var(--muted);font-size:14px;margin:5px 0 16px}.draw-area{background:#f6faf6;border:1px solid var(--line);border-radius:16px;padding:24px 18px 22px;min-height:195px;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center;gap:7px;position:relative;overflow:hidden}.draw-area:before,.draw-area:after{content:"";position:absolute;pointer-events:none;width:150px;height:150px;border-radius:50%;border:1px solid #dfece0}.draw-area:before{left:-103px;top:-50px;box-shadow:0 0 0 11px #eaf3ec,0 0 0 25px #f0f7f0}.draw-area:after{right:-105px;bottom:-50px;box-shadow:0 0 0 11px #eaf3ec,0 0 0 25px #f0f7f0}.category{font-size:12px;line-height:1.3;font-weight:800;letter-spacing:.03em;color:var(--red);text-transform:uppercase;max-width:100%}.song-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(25px,3vw,34px);line-height:1.16;font-weight:bold;color:var(--green);overflow-wrap:anywhere;max-width:100%;z-index:1}.artist{font-weight:550;color:var(--muted);z-index:1}.draw-actions{display:grid;gap:10px;margin-top:14px}.draw-actions .main-btn{font-size:17px;min-height:53px}.actions-row{display:flex;gap:9px;flex-wrap:wrap}.actions-row>*{flex:1;min-width:130px}.small-link{color:var(--green2);font-size:13px;text-decoration:underline;text-underline-offset:3px}.timer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 0;margin-top:10px;border-top:1px solid var(--line)}.timer .hint{font-size:12px;color:var(--muted);margin:0}.timebox{font-size:25px;line-height:1;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}.timer button{min-height:40px;padding:9px 13px}.timer button:disabled{opacity:.5}.note{font-size:12px;line-height:1.45;color:var(--muted);margin:10px 0 0}.validation-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}.select-wrap{display:flex;align-items:center;gap:8px}.select-wrap label{font-size:13px;font-weight:700;color:var(--muted)}select{padding:9px 30px 9px 11px;border:1px solid #b5c5b9;background:#fff;border-radius:10px;font-weight:700;color:var(--green);min-height:40px}.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.cell{border:1.5px solid #d3ddd5;border-radius:11px;min-height:98px;padding:12px 5px 6px;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;position:relative;overflow-wrap:anywhere;background:#fff}.cell strong{font-size:13px;line-height:1.17;color:var(--green)}.cell small{color:var(--muted);font-size:10px;margin-top:5px;line-height:1.15}.cell .dot{position:absolute;top:5px;left:6px;color:#85968a;font-size:12px;line-height:1}.cell.done{background:var(--pale);border-color:#75a083}.cell.done .dot{font-weight:bold;color:var(--green)}.cell.line{box-shadow:inset 0 0 0 2px var(--gold)}.check-results{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0 0}.result{padding:11px;border:1px solid var(--line);border-radius:11px;background:#f7f8f6}.result b{font-size:12px;color:var(--muted);display:block;text-transform:uppercase;letter-spacing:.03em}.result span{font-size:15px;font-weight:800;color:var(--green)}.result.win{background:#e8f4e6;border-color:#91b79a}.result.win span{color:#1b6b34}.claim{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}.claim button{font-size:13px;min-height:39px;padding:9px 12px}.muted{color:var(--muted);font-size:12px}.lower{margin-top:20px;display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}.history{list-style:none;padding:0;margin:13px 0 0;max-height:380px;overflow:auto}.history li{display:flex;gap:10px;padding:10px 0;border-top:1px solid #e9eee9;align-items:center}.history .num{border-radius:8px;background:#eaf2eb;color:var(--green);min-width:30px;text-align:center;padding:5px;font-weight:800;font-size:12px}.history strong{display:block;font-size:14px;line-height:1.2}.history small{color:var(--muted);font-size:12px}.history .details{flex:1;min-width:0}.history a{font-size:12px;color:var(--red);font-weight:700;white-space:nowrap}.empty{color:var(--muted);font-size:14px;margin:17px 0 0}.heading-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.heading-row button{min-height:34px;padding:7px 10px;font-size:12px}.challenge{padding:16px;background:#f6f1e7;border:1px solid #e7dac0;border-radius:12px;margin-top:12px;font-size:16px;font-weight:650;color:#5e4825;min-height:85px;display:flex;align-items:center}.challenge-btn{width:100%;margin-top:10px}.winners{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.winner{border:1px solid #c5d9c7;background:#eff6ed;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;color:var(--green)}details{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 20px}summary{cursor:pointer;font-weight:750;color:var(--green)}.catalog-head{font-size:13px;font-weight:800;color:var(--red);margin:19px 0 7px}.catalog-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.catalog-list li{padding:8px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:7px;font-size:13px}.catalog-list a{color:var(--red);font-weight:700;white-space:nowrap}.catalog-list small{display:block;color:var(--muted)}footer{margin-top:22px;color:var(--muted);font-size:12px;text-align:center}[hidden]{display:none!important}.live{min-height:1.3em;font-size:13px;margin:9px 0 0;color:var(--green);font-weight:550}
+@media(max-width:780px){.layout,.lower{grid-template-columns:1fr}.header-inner{align-items:flex-start}.record{width:43px;height:43px;border-width:4px}.brand{gap:10px}.header-reset{padding:9px 10px;font-size:12px}header{padding:20px 14px 25px}main{padding:18px 12px 35px}.panel{padding:17px}.catalog-list{grid-template-columns:1fr}.cell{min-height:95px;padding-left:4px;padding-right:4px}.cell strong{font-size:11.5px}.cell small{font-size:9.5px}.board{gap:5px}.top-line{flex-wrap:wrap}.statusblock{min-width:200px}}
+@media(max-width:360px){.panel{padding:11px}.cell{min-height:95px;padding-left:2px;padding-right:2px}.cell strong{font-size:10.7px}.cell small{font-size:9.5px}.header-reset{font-size:11px}.record{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.player-panel{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:10px;background:#fbfcfa}.player-host{aspect-ratio:16/9;min-height:200px;background:#1b302a;border-radius:9px;overflow:hidden;position:relative;display:grid;place-items:center}.player-host iframe{display:block;width:100%;height:100%;min-height:200px;border:0;position:absolute;inset:0}.player-intro{font-size:13px;font-weight:650;color:#fff;padding:18px;text-align:center}.player-message{font-size:13px;color:var(--muted);margin:8px 0 0;min-height:2em}.timer{align-items:flex-start;gap:12px;flex-wrap:wrap}.timer-controls{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:100%}.timer-controls select{min-height:42px;width:auto}.auto-pause{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--green);font-weight:650;margin-top:8px}.auto-pause input{width:18px;height:18px;accent-color:var(--green)}.open-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.open-links>a{font-size:12px;text-align:center;min-height:42px;padding:8px 6px}.spotify{background:#e5f4e9;color:#12643c;border-color:#badfc5!important}.confirm-full{width:100%;min-height:52px!important}.timer-help{font-size:12px;color:var(--muted);max-width:310px;margin:6px 0 0}.player-actions{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}.player-actions button{min-height:42px;flex:1;font-size:13px;padding:9px}
+@media(max-width:780px){.player-panel{padding:7px}.player-host{min-height:200px}.draw-area{min-height:150px;padding:18px 12px}.timer-controls{align-items:flex-start}.open-links{gap:5px}.open-links>a{font-size:11.5px;padding:7px 4px}.cell strong{font-size:12px}.cell small{font-size:10px}}
+@media(max-width:360px){.open-links{grid-template-columns:1fr 1fr}.open-links>a:last-child{grid-column:span 2}.cell strong{font-size:10.7px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div class="brand"><div class="record" aria-hidden="true"></div><div><h1>Bingo musical de Nadal</h1><p>Taula del DJ · 4 × 4 · 20 cartrons · 36 cançons</p></div></div><button id="reset" class="header-reset">↻ Nova partida</button></div></header>
+<main>
+<div style="display:flex;justify-content:flex-end;margin-bottom:12px"><a class="button secondary" href="./cartrons.pdf" target="_blank" rel="noopener" style="font-size:13px;min-height:44px">Descarrega els 20 cartrons (PDF)</a></div>
+<div class="top-line"><div class="statusblock"><div class="status-title"><span>Cançons escoltades</span><span class="count"><span id="playedCount">0</span> de 36 · <span id="remainingCount">36</span> pendents</span></div><div class="progress" role="progressbar" aria-label="Cançons escoltades" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0" id="progress"><div id="progressFill"></div></div></div></div>
+<div class="layout">
+<section class="panel" aria-labelledby="drawHeading">
+<h2 id="drawHeading">Sorteig musical</h2><p class="intro">Mantín aquesta pantalla en privat mentre sona cada fragment.</p>
+<div class="draw-area" aria-live="polite">
+<div class="category" id="category">En espera</div>
+<div class="song-title" id="songTitle">Preparats per jugar?</div>
+<div class="artist" id="artist">Sorteja la primera cançó.</div>
+</div>
+<div class="draw-actions">
+<button class="primary main-btn" id="draw">♫ Sorteja una cançó</button>
+<div id="pendingActions" hidden>
+  <div class="player-panel" id="playerPanel">
+    <div class="player-host" id="playerHost"><span class="player-intro">Sorteja una cançó per carregar el reproductor.</span></div>
+    <p class="player-message" id="playerMessage" role="status">Prem el botó de reproducció del vídeo.</p>
+    <div class="player-actions"><button class="secondary" id="playInline" disabled>▶ Reprodueix</button><button class="secondary" id="pauseInline" disabled>Ⅱ Pausa</button><button class="secondary" id="replayInline" disabled>↻ Repeteix</button></div>
+    <label class="auto-pause"><input type="checkbox" id="autoPause" checked> Pausa automàtica del fragment</label>
+  </div>
+  <div class="timer"><div><div class="timebox" id="timerText">00:20</div><p class="timer-help" id="timerHelp">El temps compta mentre sona el vídeo integrat. Per a les apps externes, usa el cronòmetre manual.</p></div><div class="timer-controls"><label for="duration" class="muted">Duració del fragment</label><select id="duration"><option value="15">15 segons</option><option value="20" selected>20 segons</option><option value="30">30 segons</option><option value="45">45 segons</option></select><button class="secondary" id="timer">Cronòmetre manual</button></div></div>
+  <div class="open-links" aria-label="Altres opcions musicals"><a class="button youtube" id="youtube" target="_blank" rel="noopener noreferrer">YouTube</a><a class="button secondary" id="ytMusic" target="_blank" rel="noopener noreferrer">YouTube Music</a><a class="button spotify" id="spotify" target="_blank" rel="noopener noreferrer">Spotify</a></div>
+  <div id="fallbackWrap" hidden><a class="small-link" id="fallback" target="_blank" rel="noopener noreferrer">Busca una altra versió a YouTube</a></div>
+  <button class="primary confirm-full" id="confirm" style="margin-top:12px">✓ Confirma escoltada</button>
+</div>
+</div>
+<p class="live" id="feedback" aria-live="polite"></p>
+</section>
+<section class="panel" aria-labelledby="verifyHeading">
+<div class="validation-head"><h2 id="verifyHeading">Comprova el premi</h2><div class="select-wrap"><label for="cardSelect">Cartró</label><select id="cardSelect"></select></div></div>
+<p class="intro">Les caselles verdes indiquen les cançons confirmades. Línia: 4 en horitzontal. Bingo: 16.</p>
+<div class="board" id="board" aria-label="Cartró seleccionat"></div>
+<div class="check-results"><div class="result" id="lineResult"><b>Línia</b><span id="lineText">Pendent</span></div><div class="result" id="bingoResult"><b>Bingo</b><span id="bingoText">0 / 16</span></div></div>
+<div class="claim"><button class="secondary" id="claimLine" disabled>Registra línia</button><button class="secondary" id="claimBingo" disabled>Registra bingo</button></div>
+<div class="winners" id="winners" aria-live="polite"></div>
+</section>
+</div>
+<div class="lower">
+<section class="panel" aria-labelledby="historyHeading"><div class="heading-row"><h2 id="historyHeading">Historial de cançons</h2><button class="quiet" id="undo" disabled>Desfés l’última</button></div><p class="empty" id="emptyHistory">Encara no s’ha confirmat cap cançó.</p><ol class="history" id="history"></ol></section>
+<section class="panel" aria-labelledby="challengeHeading"><h2 id="challengeHeading">Repte sorpresa</h2><p class="intro">Opcional, entre cançons: màxima diversió, zero punts extra.</p><div class="challenge" id="challengeText">Qui s’atreveix amb un repte musical?</div><button class="secondary challenge-btn" id="challenge">🎁 Sorteja un repte</button></section>
+</div>
+<details><summary>Consulta les 36 cançons i els seus vídeos</summary><p class="note">Els enllaços d’aquesta llista són per a preparar el joc. Per a validar premis, utilitza el sorteig i confirma que s’ha escoltat cada cançó.</p><div id="catalog"></div></details>
+<footer>La partida es conserva en aquest navegador si ho permet. La música requereix internet; alguns vídeos poden tindre anuncis o no permetre la reproducció integrada. YouTube Music i Spotify obrin cerques de la cançó; pausa-les manualment.</footer>
+</main>
+<script>
+const DATA = {"songs": [{"id": 1, "title": "All I Want for Christmas Is You", "artist": "Mariah Carey", "category": "Nadal", "url": "https://www.youtube.com/watch?v=yXQViqx6GMY", "search": "https://www.youtube.com/results?search_query=All+I+Want+for+Christmas+Is+You+Mariah+Carey"}, {"id": 2, "title": "Last Christmas", "artist": "Wham!", "category": "Nadal", "url": "https://www.youtube.com/watch?v=E8gmARGvPlI", "search": "https://www.youtube.com/results?search_query=Last+Christmas+Wham%21"}, {"id": 3, "title": "Feliz Navidad", "artist": "José Feliciano", "category": "Nadal", "url": "https://www.youtube.com/watch?v=N8NcQzMQN_U", "search": "https://www.youtube.com/results?search_query=Feliz+Navidad+Jos%C3%A9+Feliciano"}, {"id": 4, "title": "Campana sobre campana", "artist": "Nadala tradicional", "category": "Nadal", "url": "https://www.youtube.com/watch?v=s6F_4Mw36wA", "search": "https://www.youtube.com/results?search_query=Campana+sobre+campana+Nadala+tradicional"}, {"id": 5, "title": "Los peces en el río", "artist": "Nadala tradicional", "category": "Nadal", "url": "https://www.youtube.com/watch?v=wzl5D4DrjOY", "search": "https://www.youtube.com/results?search_query=Los+peces+en+el+r%C3%ADo+Nadala+tradicional"}, {"id": 6, "title": "El tamborilero", "artist": "Raphael", "category": "Nadal", "url": "https://www.youtube.com/watch?v=sIjRW60Fqyc", "search": "https://www.youtube.com/results?search_query=El+tamborilero+Raphael"}, {"id": 7, "title": "Jingle Bell Rock", "artist": "Bobby Helms", "category": "Nadal", "url": "https://www.youtube.com/watch?v=Z0ajuTaHBtM", "search": "https://www.youtube.com/results?search_query=Jingle+Bell+Rock+Bobby+Helms"}, {"id": 8, "title": "Santa Tell Me", "artist": "Ariana Grande", "category": "Nadal", "url": "https://www.youtube.com/watch?v=nlR0MkrRklg", "search": "https://www.youtube.com/results?search_query=Santa+Tell+Me+Ariana+Grande"}, {"id": 9, "title": "Tirorí, tirorí", "artist": "La Glüps Band · Vila-real", "category": "Nadal", "url": "https://www.youtube.com/watch?v=4feMhf7u8aw", "search": "https://www.youtube.com/results?search_query=Tiror%C3%AD%2C+tiror%C3%AD+La+Gl%C3%BCps+Band+%C2%B7+Vila-real"}, {"id": 10, "title": "Dancing Queen", "artist": "ABBA", "category": "Clàssics", "url": "https://www.youtube.com/watch?v=xFrGuyw1V8s", "search": "https://www.youtube.com/results?search_query=Dancing+Queen+ABBA"}, {"id": 11, "title": "We Will Rock You", "artist": "Queen", "category": "Clàssics", "url": "https://www.youtube.com/watch?v=-tJYN-eG1zk", "search": "https://www.youtube.com/results?search_query=We+Will+Rock+You+Queen"}, {"id": 12, "title": "Me cuesta tanto olvidarte", "artist": "Mecano", "category": "Clàssics", "url": "https://www.youtube.com/watch?v=D01cWHvxVmI", "search": "https://www.youtube.com/results?search_query=Me+cuesta+tanto+olvidarte+Mecano"}, {"id": 13, "title": "Voy a pasármelo bien", "artist": "Hombres G", "category": "Clàssics", "url": "https://www.youtube.com/watch?v=AZkpKxMPFO0", "search": "https://www.youtube.com/results?search_query=Voy+a+pas%C3%A1rmelo+bien+Hombres+G"}, {"id": 14, "title": "Libre", "artist": "Nino Bravo", "category": "Clàssics", "url": "https://www.youtube.com/watch?v=TQkAIx4YjSo", "search": "https://www.youtube.com/results?search_query=Libre+Nino+Bravo"}, {"id": 15, "title": "Fiesta", "artist": "Raffaella Carrà", "category": "Clàssics", "url": "https://www.youtube.com/watch?v=Hzq8rlPzOBE", "search": "https://www.youtube.com/results?search_query=Fiesta+Raffaella+Carr%C3%A0"}, {"id": 16, "title": "Macarena", "artist": "Los del Río", "category": "Clàssics", "url": "https://www.youtube.com/watch?v=1KfmhodZPx0", "search": "https://www.youtube.com/results?search_query=Macarena+Los+del+R%C3%ADo"}, {"id": 17, "title": "Paquito el Chocolatero", "artist": "Gustavo Pascual Falcó", "category": "Clàssics", "url": "https://www.youtube.com/watch?v=LvuP4YORwIA", "search": "https://www.youtube.com/results?search_query=Paquito+el+Chocolatero+Gustavo+Pascual+Falc%C3%B3"}, {"id": 18, "title": "The Final Countdown", "artist": "Europe", "category": "Clàssics", "url": "https://www.youtube.com/watch?v=9jK-NcRmVcw", "search": "https://www.youtube.com/results?search_query=The+Final+Countdown+Europe"}, {"id": 19, "title": "Como Camarón", "artist": "Estopa", "category": "Pop i festa", "url": "https://www.youtube.com/watch?v=JmP89cIGJZM", "search": "https://www.youtube.com/results?search_query=Como+Camar%C3%B3n+Estopa"}, {"id": 20, "title": "Waka Waka", "artist": "Shakira", "category": "Pop i festa", "url": "https://www.youtube.com/watch?v=pRpeEdMmmQ0", "search": "https://www.youtube.com/results?search_query=Waka+Waka+Shakira"}, {"id": 21, "title": "Las Babys", "artist": "Aitana", "category": "Pop i festa", "url": "https://www.youtube.com/watch?v=02d2P0KZWDk", "search": "https://www.youtube.com/results?search_query=Las+Babys+Aitana"}, {"id": 22, "title": "Despechá", "artist": "Rosalía", "category": "Pop i festa", "url": "https://www.youtube.com/watch?v=5g2hT4GmAGU", "search": "https://www.youtube.com/results?search_query=Despech%C3%A1+Rosal%C3%ADa"}, {"id": 23, "title": "Ave María", "artist": "David Bisbal", "category": "Pop i festa", "url": "https://www.youtube.com/watch?v=gra-sIV1n4U", "search": "https://www.youtube.com/results?search_query=Ave+Mar%C3%ADa+David+Bisbal"}, {"id": 24, "title": "Qué bonito es querer", "artist": "Manuel Carrasco", "category": "Pop i festa", "url": "https://www.youtube.com/watch?v=jqDEKHwpOJ0", "search": "https://www.youtube.com/results?search_query=Qu%C3%A9+bonito+es+querer+Manuel+Carrasco"}, {"id": 25, "title": "Single Ladies", "artist": "Beyoncé", "category": "Pop i festa", "url": "https://www.youtube.com/watch?v=4m1EFMoRFvY", "search": "https://www.youtube.com/results?search_query=Single+Ladies+Beyonc%C3%A9"}, {"id": 26, "title": "Color esperanza", "artist": "Diego Torres", "category": "Pop i festa", "url": "https://www.youtube.com/watch?v=2Hay0xlAEwI", "search": "https://www.youtube.com/results?search_query=Color+esperanza+Diego+Torres"}, {"id": 27, "title": "Blinding Lights", "artist": "The Weeknd", "category": "Pop i festa", "url": "https://www.youtube.com/watch?v=fHI8X4OXluQ", "search": "https://www.youtube.com/results?search_query=Blinding+Lights+The+Weeknd"}, {"id": 28, "title": "¡Suéltalo!", "artist": "Frozen", "category": "Cinema i menuts", "url": "https://www.youtube.com/watch?v=50vRlmr04iU", "search": "https://www.youtube.com/results?search_query=%C2%A1Su%C3%A9ltalo%21+Frozen"}, {"id": 29, "title": "Hakuna Matata", "artist": "El rey león", "category": "Cinema i menuts", "url": "https://www.youtube.com/watch?v=LYdG2w8jbws", "search": "https://www.youtube.com/results?search_query=Hakuna+Matata+El+rey+le%C3%B3n"}, {"id": 30, "title": "No se habla de Bruno", "artist": "Encanto", "category": "Cinema i menuts", "url": "https://www.youtube.com/watch?v=FoJXNZIk2_Y", "search": "https://www.youtube.com/results?search_query=No+se+habla+de+Bruno+Encanto"}, {"id": 31, "title": "De nada", "artist": "Vaiana", "category": "Cinema i menuts", "url": "https://www.youtube.com/watch?v=MAoEWjzxfvw", "search": "https://www.youtube.com/results?search_query=De+nada+Vaiana"}, {"id": 32, "title": "Recuérdame", "artist": "Coco", "category": "Cinema i menuts", "url": "https://www.youtube.com/watch?v=cfzmjgpx-VE", "search": "https://www.youtube.com/results?search_query=Recu%C3%A9rdame+Coco"}, {"id": 33, "title": "El pollito Pío", "artist": "Pulcino Pio", "category": "Cinema i menuts", "url": "https://www.youtube.com/watch?v=dhsy6epaJGs", "search": "https://www.youtube.com/results?search_query=El+pollito+P%C3%ADo+Pulcino+Pio"}, {"id": 34, "title": "Golden", "artist": "HUNTR/X", "category": "Cinema i menuts", "url": "https://www.youtube.com/watch?v=TuzfXgUpboA", "search": "https://www.youtube.com/results?search_query=Golden+HUNTR%2FX"}, {"id": 35, "title": "Baby Shark", "artist": "Pinkfong", "category": "Cinema i menuts", "url": "https://www.youtube.com/watch?v=XqZsoesa55w", "search": "https://www.youtube.com/results?search_query=Baby+Shark+Pinkfong"}, {"id": 36, "title": "La vaca Lola", "artist": "La granja de Zenón", "category": "Cinema i menuts", "url": "https://www.youtube.com/watch?v=7zEcEtHSS80", "search": "https://www.youtube.com/results?search_query=La+vaca+Lola+La+granja+de+Zen%C3%B3n"}], "cards": [[22, 17, 30, 26, 10, 8, 6, 25, 29, 13, 11, 21, 3, 36, 2, 31], [4, 35, 7, 12, 18, 27, 5, 23, 28, 19, 16, 34, 14, 9, 33, 24], [23, 15, 18, 14, 2, 34, 33, 10, 31, 26, 35, 5, 20, 1, 24, 7], [3, 25, 17, 12, 32, 19, 29, 36, 13, 27, 6, 22, 8, 9, 30, 16], [27, 11, 4, 15, 12, 2, 29, 10, 31, 23, 32, 9, 28, 21, 8, 26], [33, 6, 5, 25, 7, 11, 16, 35, 24, 19, 14, 30, 20, 4, 18, 36], [29, 3, 7, 23, 14, 18, 1, 28, 26, 8, 34, 21, 13, 22, 32, 17], [12, 6, 1, 33, 24, 4, 19, 31, 22, 30, 36, 16, 27, 3, 15, 13], [5, 10, 21, 2, 17, 25, 24, 29, 20, 11, 9, 18, 35, 34, 1, 28], [11, 19, 21, 2, 30, 6, 10, 27, 12, 28, 4, 16, 7, 22, 36, 35], [26, 25, 15, 32, 17, 14, 3, 31, 23, 8, 9, 5, 20, 34, 33, 13], [28, 26, 17, 3, 4, 36, 21, 34, 18, 22, 10, 35, 7, 15, 6, 20], [25, 16, 12, 5, 27, 30, 13, 9, 2, 32, 31, 29, 8, 24, 19, 14], [28, 18, 23, 7, 20, 26, 1, 11, 9, 17, 33, 31, 15, 24, 35, 8], [21, 3, 33, 1, 16, 10, 36, 30, 27, 12, 6, 23, 32, 4, 19, 14], [31, 1, 11, 24, 21, 2, 36, 13, 34, 29, 25, 16, 10, 3, 22, 5], [29, 35, 11, 6, 9, 18, 22, 27, 12, 32, 26, 7, 14, 2, 19, 34], [3, 20, 33, 28, 16, 32, 30, 23, 13, 5, 27, 25, 17, 8, 4, 15], [26, 6, 30, 29, 7, 15, 18, 35, 36, 23, 8, 9, 19, 11, 25, 14], [31, 17, 13, 10, 21, 34, 5, 1, 28, 2, 24, 20, 4, 12, 22, 33]], "categories": ["Nadal", "Clàssics", "Pop i festa", "Cinema i menuts"]};
+const SONGS=DATA.songs,CARDS=DATA.cards, IDS=SONGS.map(s=>s.id);
+const SONG=id=>SONGS.find(s=>s.id===id);
+const $=id=>document.getElementById(id);
+const KEY='bingo-nadal-familiar-4x4-v2';
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function initial(){return {deck:shuffle(IDS),played:[],pending:null,lines:[],bingos:[],selected:0}}
+function valid(s){return s&&Array.isArray(s.deck)&&Array.isArray(s.played)&&Array.isArray(s.lines)&&Array.isArray(s.bingos)&&Number.isInteger(s.selected)&&s.selected>=0&&s.selected<20&&[...s.lines,...s.bingos].every(x=>Number.isInteger(x)&&x>=0&&x<20)&&[...s.deck,...s.played,...(s.pending===null?[]:[s.pending])].length===36&&new Set([...s.deck,...s.played,...(s.pending===null?[]:[s.pending])]).size===36&&[...s.deck,...s.played,...(s.pending===null?[]:[s.pending])].every(id=>IDS.includes(id))}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))return s}catch(e){}return initial()}
+let state=load(),deadline=null,timerInterval=null,challengeIndex=-1;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function result(board,played){let m=board.map(id=>played.includes(id));return {m,rows:[0,1,2,3].filter(r=>m.slice(r*4,r*4+4).every(Boolean)),count:m.filter(Boolean).length}}
+function updateBoard(){
+  const selected=state.selected;
+  $('cardSelect').value=String(selected);
+  const r=result(CARDS[selected],state.played);
+  $('board').replaceChildren();
+  CARDS[selected].forEach((id,i)=>{
+    const s=SONG(id),div=document.createElement('div');div.className='cell'+(r.m[i]?' done':'')+(r.rows.includes(Math.floor(i/4))?' line':'');
+    const dot=document.createElement('span');dot.className='dot';dot.textContent=r.m[i]?'✓':'□';dot.setAttribute('aria-hidden','true');
+    const title=document.createElement('strong');title.textContent=s.title;const artist=document.createElement('small');artist.textContent=s.artist;
+    div.setAttribute('aria-label',s.title+', '+(r.m[i]?'escoltada':'pendent'));
+    div.append(dot,title,artist);$('board').append(div);
+  });
+  const wonLine=r.rows.length>0,wonBingo=r.count===16;
+  $('lineResult').classList.toggle('win',wonLine);$('bingoResult').classList.toggle('win',wonBingo);
+  $('lineText').textContent=wonLine?'Vàlida · fila '+r.rows.map(x=>x+1).join(', '):'Pendent';
+  $('bingoText').textContent=wonBingo?'Vàlid! · 16/16':r.count+' / 16';
+  $('claimLine').disabled=!wonLine||state.lines.includes(selected);
+  $('claimBingo').disabled=!wonBingo||state.bingos.includes(selected);
+  $('claimLine').textContent=state.lines.includes(selected)?'Línia registrada':'Registra línia';
+  $('claimBingo').textContent=state.bingos.includes(selected)?'Bingo registrat':'Registra bingo';
+  $('winners').replaceChildren();
+  [...state.lines.map(i=>['Línia',i]),...state.bingos.map(i=>['Bingo',i])].forEach(([type,i])=>{let b=document.createElement('span');b.className='winner';b.textContent=type+' · cartró '+String(i+1).padStart(2,'0');$('winners').append(b)});
+}
+function refresh(){
+  const n=state.played.length,has=state.pending!==null;
+  $('playedCount').textContent=n;$('remainingCount').textContent=36-n;
+  $('progress').setAttribute('aria-valuenow',String(n));$('progressFill').style.width=(n/36*100)+'%';
+  $('draw').hidden=has;$('draw').disabled=!state.deck.length||has;$('pendingActions').hidden=!has;$('fallbackWrap').hidden=!has;
+  $('timer').disabled=!has;$('undo').disabled=!n||has;
+  if(has){let s=SONG(state.pending);$('category').textContent=s.category;$('songTitle').textContent=s.title;$('artist').textContent=s.artist;$('youtube').href=s.url;$('fallback').href=s.search;const query=encodeURIComponent(s.title+' '+s.artist);$('ytMusic').href='https://music.youtube.com/search?q='+query;$('spotify').href='https://open.spotify.com/search/'+query;syncPlayer(s)}
+  else if(!state.deck.length){$('category').textContent='Partida completada';$('songTitle').textContent='36 de 36!';$('artist').textContent='Ja heu escoltat totes les cançons.';$('draw').textContent='Partida completada'}
+  else{$('category').textContent='En espera';$('songTitle').textContent=n?'Tot a punt!':'Preparats per jugar?';$('artist').textContent=n?'Sorteja una altra cançó.':'Sorteja la primera cançó.';$('draw').textContent=n?'♫ Sorteja la següent cançó':'♫ Sorteja una cançó'}
+  if(!has)clearPlayer();
+  $('history').replaceChildren();
+  $('emptyHistory').hidden=!!n;
+  state.played.slice().reverse().forEach((id,i)=>{const s=SONG(id),li=document.createElement('li'),num=document.createElement('span'),d=document.createElement('div'),t=document.createElement('strong'),a=document.createElement('small'),link=document.createElement('a');num.className='num';num.textContent=n-i;d.className='details';t.textContent=s.title;a.textContent=s.artist;d.append(t,a);link.href=s.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='YouTube ↗';li.append(num,d,link);$('history').append(li)});
+  updateBoard();save();
+}
+// The official, visible YouTube player is the only embedded source of playback.
+let player=null,playerReady=false,loadedId=null,playerGeneration=0,ytAPIPromise=null,embeddedTick=null,lastVideoTime=null,elapsed=0,clipStart=null,finished=false;
+const clipDuration=()=>Number($('duration').value)||20;
+const timeLabel=n=>'00:'+String(Math.max(0,Math.ceil(n))).padStart(2,'0');
+function timerView(){ $('timerText').textContent=timeLabel(clipDuration()-elapsed); }
+function resetTimer(){if(timerInterval)clearInterval(timerInterval);timerInterval=null;deadline=null;lastVideoTime=null;elapsed=0;clipStart=null;finished=false;timerView();$('timer').textContent='Cronòmetre manual';}
+function statusPlayer(msg){$('playerMessage').textContent=msg;}
+function buttonsReady(ready){['playInline','pauseInline','replayInline'].forEach(id=>$(id).disabled=!ready);}
+function clearPlayer(){
+ if(loadedId===null)return;
+ playerGeneration++;
+ if(embeddedTick)clearInterval(embeddedTick);embeddedTick=null;
+ if(player&&player.destroy)try{player.destroy()}catch(e){}
+ player=null;playerReady=false;loadedId=null;lastVideoTime=null;buttonsReady(false);
+ $('playerHost').replaceChildren();
+}
+function loadYTAPI(){
+ if(window.YT&&window.YT.Player)return Promise.resolve();
+ if(ytAPIPromise)return ytAPIPromise;
+ ytAPIPromise=new Promise((resolve,reject)=>{
+  const prior=window.onYouTubeIframeAPIReady;
+  let timeout=setTimeout(()=>reject(new Error('Temps d’espera esgotat')),14000);
+  window.onYouTubeIframeAPIReady=()=>{clearTimeout(timeout);try{if(typeof prior==='function')prior()}catch(e){}resolve()};
+  const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;script.onerror=()=>{clearTimeout(timeout);reject(new Error('API no disponible'))};document.head.append(script);
+ }).catch(err=>{ytAPIPromise=null;throw err});
+ return ytAPIPromise;
+}
+function syncPlayer(song){
+ if(loadedId===song.id)return;
+ clearPlayer();loadedId=song.id;
+ if(!/^https?:$/.test(location.protocol)){
+  statusPlayer('Per al reproductor integrat, obri la versió web amb HTTPS. També pots usar els enllaços externs.');
+  return;
+ }
+ const gen=++playerGeneration,vid=new URL(song.url).searchParams.get('v');
+ const iframe=document.createElement('iframe');iframe.id='embeddedYT';
+ iframe.title='Reproductor de YouTube: '+song.title;
+ const params=new URLSearchParams({enablejsapi:'1',playsinline:'1',rel:'0',origin:location.origin});
+ iframe.src='https://www.youtube.com/embed/'+encodeURIComponent(vid)+'?'+params;
+ iframe.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen; web-share');
+ iframe.setAttribute('allowfullscreen','');
+ iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+ $('playerHost').replaceChildren(iframe);statusPlayer('Carregant el vídeo… Prem ▶ dins del reproductor quan estiga disponible.');
+ loadYTAPI().then(()=>{
+  if(gen!==playerGeneration||!$('embeddedYT'))return;
+  player=new window.YT.Player('embeddedYT',{events:{
+   onReady:e=>{if(gen!==playerGeneration)return;playerReady=true;buttonsReady(true);statusPlayer('Prem ▶ per escoltar el fragment. La pausa automàtica s’activa en començar la música.');embeddedTick=setInterval(monitorPlayer,200);},
+   onStateChange:e=>{if(gen!==playerGeneration)return;if(e.data===1){if(deadline){clearInterval(timerInterval);timerInterval=null;deadline=null;$('timer').textContent='Cronòmetre manual';elapsed=0;}if(finished){elapsed=0;clipStart=null;finished=false;timerView();}lastVideoTime=null;statusPlayer('Reproduint el fragment…');}else{lastVideoTime=null;if(e.data===2&&!finished)statusPlayer('Vídeo en pausa.');}},
+   onError:e=>{if(gen!==playerGeneration)return;buttonsReady(false);statusPlayer('Aquest vídeo no es pot reproduir ací. Prova YouTube, YouTube Music o Spotify.');},
+   onAutoplayBlocked:()=>{if(gen!==playerGeneration)return;statusPlayer('El navegador necessita que toques el botó ▶ del vídeo.');}
+  }});
+ }).catch(()=>{if(gen===playerGeneration){statusPlayer('El vídeo pot funcionar, però no s’ha connectat el control automàtic. Usa els controls del vídeo o els enllaços externs.');}});
+}
+function monitorPlayer(){
+ if(!playerReady||!player||deadline||!$('autoPause').checked||state.pending===null)return;
+ let current;
+ try{if(player.getPlayerState()!==1){lastVideoTime=null;return} current=player.getCurrentTime();if(!Number.isFinite(current))return}catch(e){return}
+ if(clipStart===null)clipStart=current;
+ if(lastVideoTime!==null){let delta=current-lastVideoTime;if(delta>0&&delta<1.6)elapsed+=delta;}
+ lastVideoTime=current;
+ timerView();
+ if(elapsed>=clipDuration()){finished=true;try{player.pauseVideo()}catch(e){}statusPlayer('Fragment acabat. Confirma la cançó o repeteix-la.');}
+}
+$('duration').addEventListener('change',()=>{resetTimer();if(playerReady&&player)try{player.pauseVideo()}catch(e){}});
+$('autoPause').addEventListener('change',()=>{resetTimer();statusPlayer($('autoPause').checked?'Pausa automàtica activada.':'Pausa automàtica desactivada. Controla el vídeo manualment.');});
+$('playInline').addEventListener('click',()=>{if(playerReady)try{if(finished)resetTimer();player.playVideo()}catch(e){statusPlayer('Prem ▶ dins del vídeo.')}});
+$('pauseInline').addEventListener('click',()=>{if(playerReady)try{player.pauseVideo()}catch(e){}});
+$('replayInline').addEventListener('click',()=>{if(playerReady){const start=clipStart??0;resetTimer();try{player.seekTo(start,true);player.playVideo()}catch(e){statusPlayer('Repeteix amb els controls del vídeo.')}}});
+function setFeedback(msg){$('feedback').textContent=msg}
+function draw(){if(state.pending!==null||!state.deck.length)return;state.pending=state.deck.shift();resetTimer();setFeedback('Prem ▶ al reproductor o tria una plataforma externa.');refresh()}
+function confirmSong(){if(state.pending===null)return;const s=SONG(state.pending);state.played.push(state.pending);state.pending=null;resetTimer();setFeedback('Confirmada: '+s.title+'. Ja es pot marcar!');refresh()}
+function undo(){if(state.pending!==null||!state.played.length)return;if(!window.confirm('Vols tornar l’última cançó al sorteig? Es revisaran els premis registrats.'))return;state.deck.unshift(state.played.pop());state.deck=shuffle(state.deck);state.lines=state.lines.filter(i=>result(CARDS[i],state.played).rows.length);state.bingos=state.bingos.filter(i=>result(CARDS[i],state.played).count===16);setFeedback('Última confirmació desfeta.');refresh()}
+$('draw').addEventListener('click',draw);$('confirm').addEventListener('click',confirmSong);$('undo').addEventListener('click',undo);
+$('reset').addEventListener('click',()=>{if(!window.confirm('Començar una partida nova? S’esborrarà l’historial i els premis.'))return;state=initial();resetTimer();setFeedback('Partida nova preparada.');$('challengeText').textContent='Qui s’atreveix amb un repte musical?';challengeIndex=-1;refresh()});
+$('timer').addEventListener('click',()=>{
+ if(state.pending===null)return;
+ if(deadline){resetTimer();return}
+ resetTimer();deadline=Date.now()+clipDuration()*1000;$('timer').textContent='Atura cronòmetre';
+ const tick=()=>{let left=Math.max(0,Math.ceil((deadline-Date.now())/1000));$('timerText').textContent=timeLabel(left);if(!left){clearInterval(timerInterval);timerInterval=null;deadline=null;$('timer').textContent='Cronòmetre manual';if(playerReady&&player)try{player.pauseVideo()}catch(e){}setFeedback('Temps acabat. Si escoltes música en una app externa, pausa-la manualment.')}};
+ tick();timerInterval=setInterval(tick,200);
+});
+for(let i=0;i<20;i++){let o=document.createElement('option');o.value=i;o.textContent=String(i+1).padStart(2,'0');$('cardSelect').append(o)}
+$('cardSelect').addEventListener('change',()=>{state.selected=Number($('cardSelect').value);updateBoard();save()});
+$('claimLine').addEventListener('click',()=>{let i=state.selected;if(result(CARDS[i],state.played).rows.length&&!state.lines.includes(i)){state.lines.push(i);refresh()}});
+$('claimBingo').addEventListener('click',()=>{let i=state.selected;if(result(CARDS[i],state.played).count===16&&!state.bingos.includes(i)){state.bingos.push(i);refresh()}});
+const challenges=['Taral·legeu una nadala sense dir-ne el títol. La família l’ha d’endevinar.','Feu una coreografia improvisada de 10 segons.','La persona més menuda tria algú per a cantar el Tirorí a duet.','Cadascú fa un instrument invisible durant la tornada següent.','Imiteu una banda de rock en grup, sense fer cap soroll.','Canteu tots junts la tornada de l’última cançó que recordeu.','Trieu una persona per a dirigir un cor familiar imaginari.','Inventeu un pas de ball nadalenc i feu-lo totes les persones.'];
+$('challenge').addEventListener('click',()=>{let options=challenges.map((_,i)=>i).filter(i=>i!==challengeIndex);challengeIndex=options[Math.floor(Math.random()*options.length)];$('challengeText').textContent=challenges[challengeIndex]});
+DATA.categories.forEach(category=>{const h=document.createElement('h3');h.className='catalog-head';h.textContent=category;const ul=document.createElement('ul');ul.className='catalog-list';SONGS.filter(s=>s.category===category).forEach(s=>{let li=document.createElement('li'),d=document.createElement('div'),t=document.createElement('strong'),a=document.createElement('small'),l=document.createElement('a');t.textContent=s.title;a.textContent=s.artist;d.append(t,a);l.href=s.url;l.target='_blank';l.rel='noopener noreferrer';l.textContent='YouTube ↗';li.append(d,l);ul.append(li)});$('catalog').append(h,ul)});
+$('youtube').addEventListener('click',()=>{if(playerReady&&player)try{player.pauseVideo()}catch(e){}resetTimer()});
+$('ytMusic').addEventListener('click',()=>{if(playerReady&&player)try{player.pauseVideo()}catch(e){}resetTimer()});
+$('spotify').addEventListener('click',()=>{if(playerReady&&player)try{player.pauseVideo()}catch(e){}resetTimer()});
+$('fallback').addEventListener('click',()=>{if(playerReady&&player)try{player.pauseVideo()}catch(e){}resetTimer()});
+refresh();
+</script>
+</body></html>
